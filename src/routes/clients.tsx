@@ -1,27 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "motion/react";
 import {
   ArrowRight,
-  Camera,
   Clapperboard,
-  Clock,
-  Film,
-  Plane,
-  Sparkles,
-  Star,
-  Users,
-  Zap,
-  Video,
-  Drone,
-  Brain,
-  Layers,
+  Lightbulb,
+  MapPin,
   MonitorPlay,
+  Quote,
+  ShieldCheck,
+  Star,
+  TrendingUp,
 } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
 import { INDUSTRIES, PROJECTS, TESTIMONIALS, getProjectFolderImages } from "@/data/site";
 
-/* ─── import brand logos ─── */
+/* ─── brand logos ─── */
 import aureaLogo from "@/assets/brands/hello.png";
 import cofsilsLogo from "@/assets/brands/cofsils.png";
 import skywayLogo from "@/assets/brands/skyway.jpg";
@@ -50,123 +43,127 @@ export const Route = createFileRoute("/clients")({
   }),
 });
 
-/* ✅ ALL BRANDS WITH LOGOS */
-const ALL_BRANDS = [
-  { name: "Cofsils", logo: cofsilsLogo },
+const BRANDS = [
   { name: "Godrej", logo: godrejLogo },
-  { name: "Hailstone", logo: hailstone },
-  { name: "Aurea", logo: aureaLogo },
   { name: "JCB", logo: jcbLogo },
-  { name: "Prompt", logo: promptLogo },
-  { name: "Skyway", logo: skywayLogo },
+  { name: "Tata Motors", logo: tatamotors },
   { name: "Tata Hitachi", logo: tataHitachi },
   { name: "ICICI", logo: icici },
   { name: "Bajaj", logo: bajaj },
-  { name: "Tata Motors", logo: tatamotors },
   { name: "Upstox", logo: upstox },
+  { name: "Hailstone", logo: hailstone },
+  { name: "Cofsils", logo: cofsilsLogo },
+  { name: "Aurea", logo: aureaLogo },
+  { name: "Prompt", logo: promptLogo },
+  { name: "Skyway", logo: skywayLogo },
 ];
 
-/* Row 1: First 4 brands (with logos) */
-const ROW_1_BRANDS = ALL_BRANDS.slice(0, 4);
-
-/* Row 2: Last 4 brands (with logos) */
-const ROW_2_BRANDS = ALL_BRANDS.slice(4);
-
-/* Logo Wall: All 8 brands */
-const LOGO_WALL_BRANDS = ALL_BRANDS;
-
-/* 🔥 FIXED ICONS */
+/* Six distinct reasons (services like films/photography live on the Services page) */
 const WHY_US = [
-  { icon: Video, title: "Brand Strategy & Creative", copy: "We transform ideas into compelling campaigns that build brand value and audience engagement." },
-  { icon: Zap, title: "End-to-End Production", copy: "From concept development to final delivery, we manage every stage of the production process." },
-  { icon: Users, title: "Pan-India Execution", copy: "Professional production services, crew, and logistics available across India." },
-  { icon: Film, title: "Corporate & Commercial Films", copy: "High-quality corporate videos, ad films, testimonials, and branded content designed for impact." },
-  { icon: Drone, title: "Photography & Product Shoots", copy: "Catalogue, product, furniture, and brand photography crafted to showcase your business at its best." },
-  { icon: Brain, title: "Digital Marketing Solutions", copy: "Social media marketing, digital advertising, and content strategies that drive measurable growth." },
-  { icon: Layers, title: "Government Shooting Permissions", copy: "Complete assistance with permits, approvals, and production coordination for hassle-free shoots." },
-  { icon: MonitorPlay, title: "Multi-platform content", copy: "TV, OTT, vertical and paid-ready assets from one shoot." },
+  { icon: Lightbulb, title: "Strategy & Creative", copy: "Ideas shaped into campaigns that build brand value and audience engagement." },
+  { icon: Clapperboard, title: "End-to-End Production", copy: "Concept, shoot, edit and delivery managed by one accountable team." },
+  { icon: MapPin, title: "Pan-India Execution", copy: "Crew, equipment and logistics ready in every major city." },
+  { icon: ShieldCheck, title: "Permits & Approvals", copy: "Government shooting permissions handled, so shoots run without delays." },
+  { icon: MonitorPlay, title: "Multi-platform Content", copy: "TV, OTT, vertical and paid-ready assets from a single shoot." },
+  { icon: TrendingUp, title: "Digital Marketing", copy: "Social and paid campaigns built around measurable growth." },
 ];
 
-const RETENTION = [
-  { value: 95, suffix: "%", label: "Repeat Clients" },
-  { value: 100, suffix: "+", label: "Campaigns Delivered" },
-  { value: 50, suffix: "+", label: "Brands Served" },
-  { value: 4.9, suffix: "/5", label: "Client Satisfaction" },
-];
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
+function SectionHead({
+  label,
+  line1,
+  line2,
+  center = false,
+}: {
+  label: string;
+  line1: string;
+  line2?: string;
+  center?: boolean;
+}) {
+  return (
+    <div className={center ? "text-center" : ""}>
+      <div className={`mb-4 flex items-center gap-4 ${center ? "justify-center" : ""}`}>
+        <div className="h-px w-6 bg-border" />
+        <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
+        {center && <div className="h-px w-6 bg-border" />}
+      </div>
+      <h2 className="text-4xl font-medium tracking-tight md:text-5xl">
+        {line1}
+        {line2 && (
+          <>
+            <br />
+            <span className="italic text-muted-foreground/60">{line2}</span>
+          </>
+        )}
+      </h2>
+    </div>
+  );
+}
 
 function Clients() {
   return (
     <>
-      {/* ─── 1. HERO ─── */}
-      <section className="relative overflow-hidden min-h-[60vh] flex items-center pt-28 pb-12 bg-background border-b border-border/40">
-        <div className="mx-auto max-w-[1400px] px-6 sm:px-10 w-full text-center">
+      {/* ─── 1. HERO + KEY NUMBERS ─── */}
+      <section className="border-b border-border/40 bg-background pb-16 pt-32">
+        <div className="mx-auto max-w-[1400px] px-6 text-center sm:px-10">
           <Reveal>
-            <div className="flex items-center justify-center gap-3 mb-6">
-              <div className="h-px w-8 bg-border/50"></div>
-              <p className="text-xs tracking-[0.3em] text-muted-foreground/80 uppercase font-medium">Clients</p>
-              <div className="h-px w-8 bg-border/50"></div>
+            <div className="mb-6 flex items-center justify-center gap-3">
+              <div className="h-px w-8 bg-border/60" />
+              <p className="text-xs font-medium uppercase tracking-[0.3em] text-muted-foreground">Clients</p>
+              <div className="h-px w-8 bg-border/60" />
             </div>
-            
-            <h1 className="text-[clamp(3rem,7.5vw,5.5rem)] leading-[0.95] tracking-tighter font-medium text-foreground max-w-4xl mx-auto">
+
+            <h1 className="mx-auto max-w-4xl text-[clamp(3rem,7.5vw,5.5rem)] font-medium leading-[0.95] tracking-tighter text-foreground">
               Brands that <br />
               <span className="italic text-muted-foreground/60">trust us.</span>
             </h1>
-            
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed">
+
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
               We collaborate with ambitious brands across industries, delivering creative solutions that elevate their presence and create lasting impact.
             </p>
           </Reveal>
 
-          <Reveal delay={0.15} className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4 max-w-4xl mx-auto border-t border-border/60 pt-8">
-            <Counter to={100} suffix="+" label="Projects Delivered" />
-            <Counter to={50} suffix="+" label="Happy Clients" />
+          <Reveal
+            delay={0.1}
+            className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-8 border-t border-border/60 pt-10 sm:grid-cols-4"
+          >
+            <Counter to={100} suffix="+" label="Campaigns Delivered" />
+            <Counter to={50} suffix="+" label="Brands Served" />
+            <Counter to={95} suffix="%" label="Repeat Clients" />
             <Counter to={5} suffix="+" label="Years Experience" />
-            <Counter to={10} suffix="M+" label="Views Generated" />
           </Reveal>
         </div>
       </section>
 
-      {/* ─── 2. LOGO MARQUEE (Small Cards, Big Logos) ─── */}
-      <section className="overflow-hidden border-y border-border/30 bg-surface/50 py-16">
-        <p className="mb-12 text-center text-xs tracking-[0.2em] text-muted-foreground uppercase italic">
-          Brands we've worked with
+      {/* ─── 2. TRUSTED BY (single logo marquee) ─── */}
+      <section className="overflow-hidden bg-surface/50 py-16">
+        <p className="mb-10 text-center text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+          Trusted by leading brands
         </p>
 
-        <div className="space-y-8">
-          {/* Row 1 - First 4 brands */}
-          <div className="relative">
-            <div className="flex w-max animate-[marquee_28s_linear_infinite] gap-8 px-4">
-              {[...ROW_1_BRANDS, ...ROW_1_BRANDS, ...ROW_1_BRANDS, ...ROW_1_BRANDS].map((brand, i) => (
-                <div
-                  key={`r1-${brand.name}-${i}`}
-                  className="flex h-16 w-36 shrink-0 items-center justify-center rounded-xl border border-border/40 bg-card/50 px-3"
-                >
-                  <img
-                    src={brand.logo}
-                    alt={brand.name}
-                    className="max-h-12 max-w-[140px] object-contain"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Row 2 - Last 4 brands */}
-          <div className="relative">
-            <div className="flex w-max animate-[marquee-reverse_32s_linear_infinite] gap-8 px-4">
-              {[...ROW_2_BRANDS, ...ROW_2_BRANDS, ...ROW_2_BRANDS, ...ROW_2_BRANDS].map((brand, i) => (
-                <div
-                  key={`r2-${brand.name}-${i}`}
-                  className="flex h-16 w-36 shrink-0 items-center justify-center rounded-xl border border-border/40 bg-card/50 px-3"
-                >
-                  <img
-                    src={brand.logo}
-                    alt={brand.name}
-                    className="max-h-12 max-w-[140px] object-contain"
-                  />
-                </div>
-              ))}
-            </div>
+        <div className="relative [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+          <div className="flex w-max animate-[marquee_50s_linear_infinite] motion-reduce:animate-none">
+            {[...BRANDS, ...BRANDS].map((brand, i) => (
+              <div
+                key={`${brand.name}-${i}`}
+                className="mr-6 flex h-24 w-48 shrink-0 items-center justify-center rounded-xl border border-border/50 bg-white px-6"
+                aria-hidden={i >= BRANDS.length}
+              >
+                <img
+                  src={brand.logo}
+                  alt={i < BRANDS.length ? brand.name : ""}
+                  loading="lazy"
+                  className="max-h-14 max-w-full object-contain"
+                />
+              </div>
+            ))}
           </div>
         </div>
 
@@ -175,115 +172,61 @@ function Clients() {
             from { transform: translateX(0); }
             to { transform: translateX(-50%); }
           }
-          @keyframes marquee-reverse {
-            from { transform: translateX(-50%); }
-            to { transform: translateX(0); }
-          }
         `}</style>
       </section>
 
-      {/* ─── 3. LOGO WALL (Flat 2D - No Lift) ─── */}
-      <section className="py-24 bg-background">
-        <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
-          <Reveal className="text-center">
-            <div className="flex items-center justify-center gap-4 mb-4">
-              <div className="h-px w-6 bg-border"></div>
-              <p className="text-xs tracking-[0.2em] text-muted-foreground uppercase italic">Client Roster</p>
-              <div className="h-px w-6 bg-border"></div>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight">
-              Brands we've <br />
-              <span className="italic text-muted-foreground/60">proudly partnered with.</span>
-            </h2>
-          </Reveal>
-
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-            {LOGO_WALL_BRANDS.map((brand, i) => (
-              <Reveal key={`${brand.name}-${i}`} delay={(i % 8) * 0.05}>
-                <div className="group flex h-24 items-center justify-center rounded-xl border border-border/40 bg-surface/30 px-4 transition-all duration-300 hover:border-border/60">
-                  <img
-                    src={brand.logo}
-                    alt={brand.name}
-                    className="max-h-14 max-w-[160px] object-contain"
-                  />
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 4. SUCCESS STORIES (MATCHING WORK PAGE STYLE - FLAT 2D) ─── */}
-      <section className="border-y border-border/30 bg-surface/50 py-24">
+      {/* ─── 3. SUCCESS STORIES ─── */}
+      <section className="border-y border-border/30 bg-background py-24">
         <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
           <Reveal className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <div className="flex items-center gap-4 mb-4">
-                <div className="h-px w-6 bg-border"></div>
-                <p className="text-xs tracking-[0.2em] text-muted-foreground uppercase italic">Success Stories</p>
-              </div>
-              <h2 className="text-4xl md:text-5xl font-medium tracking-tight">
-                Results <br />
-                <span className="italic text-muted-foreground/60">you can trust.</span>
-              </h2>
-            </div>
-            <Link to="/work" className="inline-flex items-center gap-2 text-sm font-medium hover:gap-4 transition-all duration-300">
+            <SectionHead label="Success Stories" line1="Results" line2="you can trust." />
+            <Link
+              to="/work"
+              className="inline-flex items-center gap-2 text-sm font-medium transition-all duration-300 hover:gap-4"
+            >
               View all work <ArrowRight className="h-4 w-4" />
             </Link>
           </Reveal>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {PROJECTS.slice(0, 3).map((p, i) => {
-              // ✅ Get folder images
               const folderImages = getProjectFolderImages(p.slug);
               const thumbnailSrc = folderImages.length > 0 ? folderImages[0] : p.image;
+              const result = p.results?.[0];
 
               return (
-                <Reveal key={`project-${p.slug}`} delay={i * 0.04}>
-                  <Link
-                    to="/work/$slug"
-                    params={{ slug: p.slug }}
-                    className="group block"
-                    onMouseEnter={() => {}}
-                    onMouseLeave={() => {}}
-                  >
-                    {/* 🟢 CARD - MATCHES WORK PAGE STYLE */}
-                    <div className="overflow-hidden rounded-2xl border border-border/40 bg-background transition-colors hover:border-border/60">
-                      
-                      {/* Image + Video Container */}
+                <Reveal key={p.slug} delay={i * 0.04}>
+                  <Link to="/work/$slug" params={{ slug: p.slug }} className="group block h-full">
+                    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border/50 bg-card transition-colors hover:bg-muted/60">
                       <div className="relative aspect-[4/3] overflow-hidden bg-muted/20">
                         <img
                           src={thumbnailSrc}
                           alt={p.title}
                           loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 grayscale-[10%] group-hover:grayscale-0"
+                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         />
                       </div>
 
-                      {/* Text content inside card - CLEAN NON-ITALIC GRAY */}
-                      <div className="px-5 pt-5 pb-5">
-                        <h3 className="font-medium text-base tracking-tight text-foreground">
-                          {p.title}
-                        </h3>
-                        {/* 🟢 CLEAN: Matches Work page (Normal font, no italic) */}
-                        <p className="mt-1.5 text-[13px] font-normal text-muted-foreground leading-relaxed line-clamp-2">
-                          {p.client} · {p.category}
+                      <div className="flex flex-1 flex-col p-5">
+                        <p className="text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">
+                          {p.category}
                         </p>
-                        {p.results[0] && (
-                          <p className="mt-2 text-sm text-muted-foreground">
-                            <span className="font-medium text-foreground">{p.results[0].value}</span>{" "}
-                            {p.results[0].label.toLowerCase()}
+                        <h3 className="mt-2 text-lg font-medium tracking-tight text-foreground">{p.title}</h3>
+                        <p className="mt-1 text-sm text-muted-foreground">{p.client}</p>
+
+                        {result && (
+                          <p className="mt-4 text-sm text-muted-foreground">
+                            <span className="text-base font-medium text-foreground">{result.value}</span>{" "}
+                            {result.label.toLowerCase()}
                           </p>
                         )}
 
-                        <div className="mt-5 flex items-center justify-between border-t border-border/40 pt-4">
-                          <span className="text-[11px] font-medium tracking-[0.15em] text-muted-foreground uppercase">
-                            View Details
-                          </span>
-                          <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1" />
+                        <div className="mt-auto flex items-center justify-between border-t border-border/40 pt-4 text-sm font-medium text-foreground">
+                          <span>View project</span>
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                         </div>
                       </div>
-                    </div>
+                    </article>
                   </Link>
                 </Reveal>
               );
@@ -292,27 +235,18 @@ function Clients() {
         </div>
       </section>
 
-      {/* ─── 5. INDUSTRIES ─── */}
-      <section className="py-24 bg-background">
+      {/* ─── 4. INDUSTRIES ─── */}
+      <section className="bg-surface/50 py-24">
         <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
           <Reveal>
-            <div className="flex items-center gap-4 mb-4">
-              <div className="h-px w-6 bg-border"></div>
-              <p className="text-xs tracking-[0.2em] text-muted-foreground uppercase italic">INDUSTRIES</p>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight mb-4">
-              Twelve categories, <br />
-              <span className="italic text-muted-foreground/60">one standard.</span>
-            </h2>
+            <SectionHead label="Industries" line1={`${INDUSTRIES.length} categories,`} line2="one standard." />
           </Reveal>
 
           <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
             {INDUSTRIES.map((ind, i) => (
-              <Reveal key={`ind-${ind}-${i}`} delay={(i % 4) * 0.05}>
-                <div className="group rounded-xl border border-border/40 bg-surface/30 px-5 py-5 text-center transition-all duration-300 hover:border-border/60">
-                  <p className="text-sm font-medium tracking-wide text-muted-foreground/80 group-hover:text-foreground">
-                    {ind}
-                  </p>
+              <Reveal key={`${ind}-${i}`} delay={(i % 4) * 0.04}>
+                <div className="rounded-xl border border-border/50 bg-card px-5 py-4 text-center text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground">
+                  {ind}
                 </div>
               </Reveal>
             ))}
@@ -320,62 +254,22 @@ function Clients() {
         </div>
       </section>
 
-      {/* ─── 6. WHY CLIENTS CHOOSE US (FIXED ICONS) ─── */}
-      <section className="border-y border-border/30 bg-surface/50 py-24">
+      {/* ─── 5. WHY US ─── */}
+      <section className="border-y border-border/30 bg-background py-24">
         <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
           <Reveal>
-            <div className="flex items-center gap-4 mb-4">
-              <div className="h-px w-6 bg-border"></div>
-              <p className="text-xs tracking-[0.2em] text-muted-foreground uppercase italic">WHY US</p>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight mb-4">
-              Why brands <br />
-              <span className="italic text-muted-foreground/60">choose us.</span>
-            </h2>
+            <SectionHead label="Why Us" line1="Why brands" line2="choose us." />
           </Reveal>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {WHY_US.map((item, i) => (
-              <Reveal key={`why-${item.title}-${i}`} delay={(i % 4) * 0.06}>
-                <div className="h-full rounded-xl border border-border/40 bg-card p-6 transition-all duration-300 hover:border-border/60">
-                  <item.icon className="h-5 w-5 text-muted-foreground/60" />
-                  <h3 className="mt-4 font-medium text-base">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {item.copy}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 7. RETENTION STATS (Numbers Fixed) ─── */}
-      <section className="py-24 bg-background">
-        <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
-          <Reveal className="text-center">
-            <div className="flex items-center justify-center gap-4 mb-4">
-              <div className="h-px w-6 bg-border"></div>
-              <p className="text-xs tracking-[0.2em] text-muted-foreground uppercase italic">Retention</p>
-              <div className="h-px w-6 bg-border"></div>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight mb-4">
-              Numbers that <br />
-              <span className="italic text-muted-foreground/60">reflect our commitment.</span>
-            </h2>
-          </Reveal>
-
-          <div className="mt-14 grid grid-cols-2 gap-8 sm:grid-cols-4 max-w-3xl mx-auto">
-            {RETENTION.map((s, i) => (
-              <Reveal key={`ret-${s.label}-${i}`}>
-                <div className="text-center border-b border-border/40 pb-4">
-                  <div className="font-medium text-4xl tracking-tight text-foreground sm:text-5xl">
-                    {s.value}
-                    <span className="text-muted-foreground">{s.suffix}</span>
+              <Reveal key={item.title} delay={(i % 3) * 0.05}>
+                <div className="h-full rounded-xl border border-border/50 bg-card p-6 transition-colors hover:bg-muted/60">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-border/50 bg-surface">
+                    <item.icon className="h-5 w-5 text-foreground" strokeWidth={1.75} />
                   </div>
-                  <p className="mt-2 text-xs uppercase tracking-wider text-muted-foreground italic">
-                    {s.label}
-                  </p>
+                  <h3 className="mt-5 text-base font-medium">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.copy}</p>
                 </div>
               </Reveal>
             ))}
@@ -383,33 +277,34 @@ function Clients() {
         </div>
       </section>
 
-      {/* ─── 8. TESTIMONIALS (STARS BLACK - NO ORANGE) ─── */}
-      <section className="border-y border-border/30 bg-surface/50 py-24">
+      {/* ─── 6. TESTIMONIALS ─── */}
+      <section className="bg-surface/50 py-24">
         <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
           <Reveal>
-            <div className="flex items-center justify-center gap-4 mb-4">
-              <div className="h-px w-6 bg-border"></div>
-              <p className="text-xs tracking-[0.2em] text-muted-foreground uppercase italic">Testimonials</p>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight mb-4">In their words.</h2>
+            <SectionHead label="Testimonials" line1="In their" line2="words." center />
           </Reveal>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {TESTIMONIALS.map((t, i) => (
-              <Reveal key={`test-${t.author}-${i}`} delay={i * 0.07}>
-                <blockquote className="flex h-full flex-col rounded-xl border border-border/40 bg-card p-7">
-                  <div className="mb-4 flex gap-1">
-                    {[...Array(5)].map((_, j) => (
-                      <Star key={`${t.author}-star-${j}`} className="h-4 w-4 fill-foreground text-foreground/20" />
-                    ))}
+              <Reveal key={`${t.author}-${i}`} delay={i * 0.05}>
+                <blockquote className="flex h-full flex-col rounded-xl border border-border/50 bg-card p-7">
+                  <div className="mb-5 flex items-center justify-between">
+                    <div className="flex gap-0.5" role="img" aria-label="5 out of 5 stars">
+                      {[...Array(5)].map((_, j) => (
+                        <Star key={j} className="h-4 w-4 fill-foreground text-foreground" />
+                      ))}
+                    </div>
+                    <Quote className="h-6 w-6 text-muted-foreground/30" strokeWidth={1.5} />
                   </div>
-                  <p className="flex-1 text-base leading-relaxed text-foreground/80">
-                    “{t.quote}”
-                  </p>
-                  <footer className="mt-6 border-t border-border/30 pt-4 text-sm">
-                    <span className="font-medium text-foreground">{t.author}</span>
-                    <span className="mx-1.5 text-muted-foreground">·</span>
-                    <span className="italic text-muted-foreground/80">{t.role}</span>
+                  <p className="flex-1 text-base leading-relaxed text-foreground/80">“{t.quote}”</p>
+                  <footer className="mt-6 flex items-center gap-3 border-t border-border/40 pt-5">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-xs font-medium text-background">
+                      {initials(t.author)}
+                    </div>
+                    <div className="text-sm">
+                      <p className="font-medium text-foreground">{t.author}</p>
+                      <p className="italic text-muted-foreground">{t.role}</p>
+                    </div>
                   </footer>
                 </blockquote>
               </Reveal>
@@ -417,33 +312,31 @@ function Clients() {
           </div>
         </div>
       </section>
-      
 
-      {/* ─── 10. FINAL CTA (BLACK BUTTON - NO ORANGE) ─── */}
-      <section className="bg-ink py-32 text-ink-foreground relative overflow-hidden text-center border-t border-ink-foreground/10">
-        <div className="absolute inset-0 bg-gradient-to-r from-white/5 via-transparent to-white/5 pointer-events-none"></div>
-        
+      {/* ─── 7. CTA ─── */}
+      <section className="relative overflow-hidden bg-ink py-28 text-center text-ink-foreground">
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/5 via-transparent to-white/5" />
         <div className="relative mx-auto max-w-4xl px-6">
           <Reveal>
-            <h2 className="text-5xl md:text-6xl font-medium tracking-tight leading-tight">
+            <h2 className="text-4xl font-medium leading-tight tracking-tight md:text-6xl">
               Ready to build something <br />
-              <span className="italic font-normal text-ink-foreground/40">worth watching</span>?
+              <span className="font-normal italic text-ink-foreground/40">worth watching?</span>
             </h2>
-            <p className="mx-auto mt-6 max-w-xl text-ink-foreground/60 text-lg">
-              Let's create something extraordinary together. We'll map the right production approach.
+            <p className="mx-auto mt-6 max-w-xl text-lg text-ink-foreground/60">
+              Tell us about your project and we'll map the right production approach.
             </p>
-            <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-6">
+            <div className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-3 bg-foreground text-background px-10 py-4 rounded-full text-sm font-medium tracking-wide transition-all duration-300 hover:bg-foreground/90 hover:scale-105 shadow-xl shadow-foreground/10"
+                className="inline-flex items-center gap-3 rounded-full bg-foreground px-9 py-4 text-sm font-medium tracking-wide text-background transition-colors hover:bg-foreground/90"
               >
                 Start a Project <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/work"
-                className="inline-flex items-center gap-2 text-sm text-ink-foreground/60 hover:text-ink-foreground transition-colors"
+                className="text-sm text-ink-foreground/60 transition-colors hover:text-ink-foreground"
               >
-                View our Work
+                View our work
               </Link>
             </div>
           </Reveal>

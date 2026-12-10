@@ -778,6 +778,7 @@ export const TEAM: Member[] = [
   instagram: "https://www.instagram.com/ankith_studios?igsh=MTUwcjR3MWo4Y3l2eA==",
   youtube: "https://youtube.com/@ankith_studio?si=Xn3MqWPhcWe2VDMC",
   },
+  
   {
   name: "Ankit Kumar",
   role: "Director",
@@ -785,6 +786,8 @@ export const TEAM: Member[] = [
   bio: "Ankit Kumar is a filmmaker and engineering student with a passion for visual storytelling and cinema. He works as a Director, Actor, Writer, and Cinematographer, with experience in theatre, short films, and creative production. He has directed and acted in college theatre productions and served as the Story Writer & Director of the short film Surya. As Co-Founder of Ankith Studio and Director of its Patna Branch, he leads creative direction, production, and team coordination.",
   prompt: "portrait of Indian brand strategist",
   },
+
+  
   {
     name: "Deepak Gupta",
     role: "Head Editor",
@@ -793,10 +796,10 @@ export const TEAM: Member[] = [
     prompt: "portrait of Indian film producer",
   },
   {
-    name: "Raushani Kumari",
+    name: "Vishal Kumar",
     role: "Social Media Manager",
     rank: 3,
-    bio: "Hi, I’m Raushani a creative mind with a passion for social media, content creators and storytelling. I love transforming simple ideas into meaningful and engaging digital experiences. As a BPT student and aspiring digital professional, I’m constantly learning, creating, and challenging myself to grow both personally and professionally.",
+    bio: "Vishal Kumar manages social media at HappyLamb Production, where he helps share the stories behind our films and campaigns. He plans posts, writes captions, and turns footage from our shoots into reels, campaign highlights, and behind-the-scenes stories. From the crew setting up a shot to the release of a finished film, Vishal captures the moments that bring our audience closer to the work and the people behind it.",
     prompt: "portrait of Indian product photographer",
   },
   {
@@ -805,6 +808,13 @@ export const TEAM: Member[] = [
     rank: 3,
     bio: "Sudhanshu built our AI-assisted edit, transcript and retouch pipeline, cutting client review cycles nearly in half without letting a machine anywhere near the final taste calls.",
     prompt: "portrait of Indian video editor",
+  },
+  {
+    name: "Saurabh Singh Chauhan",
+    role: "Executive Producer & Creative Producer",
+    rank: 2,
+    bio: "Saurabh Singh Chauhan is an Executive Producer and Creative Producer with 8+ years of experience leading film, television, and commercial shoot productions from concept to final delivery—bringing strong creative direction, seamless on-ground execution, and end-to-end production management to every project.",
+    prompt: "portrait of an executive and creative producer",
   },
 ];
 
@@ -836,7 +846,7 @@ export const INTERNS: Intern[] = [
     linkedin: "#",
   },
   {
-    name: "Ravin Singh",
+    name: "Bipul Kumar",
     role: "Creative Media Associate",
     bio: "Creative video editor with a strong eye for storytelling, pacing, and visual design. Skilled in creating engaging social media content, editing videos, and bringing creative ideas to life through compelling visuals.",
     duration: "6 months",
